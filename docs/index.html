@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Contact Check · Review before import</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <strong>▣ Contact Check</strong><a href="#method">How matching works ↘</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small>Before your CRM import</small>
+          <h1>One list. <em>Fewer duplicates.</em></h1>
+          <p>
+            Find shared emails, repeated numbers and missing details. Review
+            each match before exporting your contacts.
+          </p>
+          <div class="actions">
+            <button id="open">Import contacts</button
+            ><button id="save">Export CSV ↓</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 340 210" aria-hidden="true">
+          <ellipse cx="176" cy="188" rx="136" ry="12" fill="#ecac9d" />
+          <g
+            stroke="#402339"
+            stroke-width="4"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <g transform="rotate(-12 135 90)">
+              <rect
+                x="26"
+                y="24"
+                width="207"
+                height="119"
+                rx="15"
+                fill="#fd9c72"
+              />
+              <circle cx="78" cy="69" r="20" fill="#fff5c9" />
+              <path d="M47 117q4-49 61 0Z" fill="#fff5c9" />
+              <path d="M119 61h84m-84 19h58m-58 20h82" />
+            </g>
+            <g transform="rotate(8 203 116)">
+              <rect
+                x="96"
+                y="55"
+                width="205"
+                height="120"
+                rx="15"
+                fill="#fff9ee"
+              />
+              <circle cx="144" cy="96" r="20" fill="#c4a8f4" />
+              <path d="M113 150q5-52 62 0Z" fill="#c4a8f4" />
+              <path d="M188 91h84m-84 19h53m-53 20h69" />
+            </g>
+            <circle cx="280" cy="153" r="38" fill="#acf1cc" />
+            <path d="M262 154l12 12 23-26" fill="none" stroke-width="7" />
+            <path
+              d="M279 10q0 23 23 24-23 0-23 24 0-24-23-24 23 0 23-24"
+              fill="#ffdb75"
+            />
+          </g>
+        </svg>
+      </section>
+      <div class="line">
+        <strong id="source"></strong
+        ><button class="link" id="reset">Reset to sample</button>
+      </div>
+      <nav id="filters" aria-label="Contact filters"></nav>
+      <section class="panel">
+        <div class="line">
+          <h2 id="count" aria-live="polite"></h2>
+          <input
+            id="query"
+            type="search"
+            placeholder="Search name, email or phone"
+            aria-label="Search contacts"
+            autocomplete="off"
+          />
+        </div>
+        <div id="rows"></div>
+        <button id="more">Show more</button>
+      </section>
+      <section id="method">
+        <h2>How matching works</h2>
+        <p>
+          Email comparison ignores case. Phone comparison ignores spaces,
+          parentheses, hyphens and dots. Country codes stay as written. Matching
+          names alone never trigger a flag. These checks cannot verify that an
+          address or number works.
+        </p>
+        <p>
+          Excluding a row only affects this working list. You can restore it
+          under Excluded. Export includes all kept rows, even those hidden by a
+          filter or still flagged. Review files before sharing. The CSV prefixes
+          spreadsheet formula characters, including leading + signs, with an
+          apostrophe.
+        </p>
+        <p>
+          Personal, AI-assisted extension inspired by an
+          <a href="https://github.com/harshpatil01/Address-Book"
+            >archived C address book</a
+          >. The sample is fictional. Processing stays in this tab. Reloading
+          clears your changes.
+        </p>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <h2>Import a list</h2>
+      <p>
+        Use a Name column with Email, Phone or both. Comma, semicolon and tab
+        separators work. One contact per line, up to 2,000 contacts. Import
+        replaces the working list.
+      </p>
+      <label
+        >Choose CSV or text<input
+          id="file"
+          type="file"
+          accept=".csv,.txt,.tsv" /></label
+      ><label
+        >Or paste a table<textarea
+          rows="5"
+          id="text"
+          placeholder="Name,Email,Phone&#10;Mia Reed,mia@example.com,"
+        ></textarea>
+      </label>
+      <p role="alert" id="error"></p>
+      <button id="apply">Check contacts</button>
+      <button class="link" id="cancel">Cancel</button>
+    </dialog>
+    <dialog id="edit">
+      <h2>Edit contact</h2>
+      <label>Name<input id="name" maxlength="250" /></label
+      ><label>Email<input id="email" maxlength="250" /></label
+      ><label>Phone<input id="phone" maxlength="250" /></label
+      ><button id="update">Save changes</button>
+      <button class="link" id="back">Cancel</button>
+    </dialog>
+  </body>
+</html>
