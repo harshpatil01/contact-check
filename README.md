@@ -1,5 +1,7 @@
 # Contact Check
 
+**CRM Data Quality & Validation**
+
 Review contact lists before importing them into a CRM. The tool flags shared details and basic formatting problems while leaving decisions to the reviewer.
 
 **Personal project** · AI-assisted browser extension inspired by my [archived C Address Book training project](https://github.com/harshpatil01/Address-Book). All built-in contacts are fictional. No training code or contact files are included.
