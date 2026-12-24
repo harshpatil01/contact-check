@@ -12,6 +12,7 @@
     <meta name="twitter:title" content="Contact Check" />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.mjs"></script>
+    <script type="module" src="import.mjs"></script>
   </head>
   <body>
     <header>
@@ -31,48 +32,33 @@
             ><button id="save">Export CSV ↓</button>
           </div>
         </div>
-        <svg viewBox="0 0 340 210" aria-hidden="true">
-          <ellipse cx="176" cy="188" rx="136" ry="12" fill="#ecac9d" />
-          <g
-            stroke="#402339"
-            stroke-width="4"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          >
-            <g transform="rotate(-12 135 90)">
-              <rect
-                x="26"
-                y="24"
-                width="207"
-                height="119"
-                rx="15"
-                fill="#fd9c72"
-              />
-              <circle cx="78" cy="69" r="20" fill="#fff5c9" />
-              <path d="M47 117q4-49 61 0Z" fill="#fff5c9" />
-              <path d="M119 61h84m-84 19h58m-58 20h82" />
-            </g>
-            <g transform="rotate(8 203 116)">
-              <rect
-                x="96"
-                y="55"
-                width="205"
-                height="120"
-                rx="15"
-                fill="#fff9ee"
-              />
-              <circle cx="144" cy="96" r="20" fill="#c4a8f4" />
-              <path d="M113 150q5-52 62 0Z" fill="#c4a8f4" />
-              <path d="M188 91h84m-84 19h53m-53 20h69" />
-            </g>
-            <circle cx="280" cy="153" r="38" fill="#acf1cc" />
-            <path d="M262 154l12 12 23-26" fill="none" stroke-width="7" />
-            <path
-              d="M279 10q0 23 23 24-23 0-23 24 0-24-23-24 23 0 23-24"
-              fill="#ffdb75"
-            />
-          </g>
-        </svg>
+        <section class="import" aria-labelledby="import-title">
+          <div class="import-head">
+            <h2 id="import-title">Import preview</h2>
+            <span id="import-step"></span>
+          </div>
+          <div class="import-map" aria-label="Column mapping">
+            <span>Name <i>→</i> Full name</span><span>Email <i>→</i> Email</span
+            ><span>Phone <i>→</i> Phone</span>
+          </div>
+          <div class="import-bar" aria-hidden="true">
+            <i id="import-fill"></i>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Contact</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="import-rows"></tbody>
+          </table>
+          <div class="import-foot">
+            <span>Checking the fictional sample · nothing is uploaded</span>
+            <button type="button" id="import-pause">Pause</button>
+          </div>
+        </section>
       </section>
       <div class="line">
         <strong id="source"></strong

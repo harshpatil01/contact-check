@@ -44,13 +44,153 @@ a:hover,
   text-decoration: underline;
 }
 .hero {
-  background: #ffdbce;
-  border-radius: 22px;
-  padding: 26px 4%;
+  background: white;
+  border: 1px solid #eadfe6;
+  border-top: 4px solid #422340;
+  border-radius: 14px;
+  padding: 28px 32px;
+  gap: 32px;
 }
-.hero svg {
-  width: 31%;
-  flex-shrink: 0;
+.hero > div:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.import {
+  flex: 1.05 1 0;
+  min-width: 0;
+  border: 1px solid #eadfe6;
+  border-radius: 10px;
+  background: #fcfafb;
+  padding: 14px 16px 10px;
+  font-size: 13px;
+}
+.import-head,
+.import-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.import h2 {
+  font-size: 15px;
+  letter-spacing: -0.3px;
+}
+#import-step,
+.import-foot {
+  font-size: 11.5px;
+  color: #7a6676;
+}
+.import-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.import-map span {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f4edf4;
+  color: #422340;
+}
+.import-map i {
+  font-style: normal;
+  color: #a2879c;
+}
+.import-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #efe6ec;
+  overflow: hidden;
+}
+.import-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #422340;
+}
+.import table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+.import th,
+.import td {
+  text-align: left;
+  padding: 5px 4px;
+  border-bottom: 1px solid #f0e8ee;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.import th {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7a6676;
+}
+.import td:first-child {
+  color: #a2879c;
+  width: 24px;
+}
+.import td small {
+  display: inline;
+  margin-left: 8px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: #7a6676;
+  font-size: 11px;
+}
+.import td b {
+  font-weight: 600;
+}
+.import tr.pending td {
+  opacity: 0.4;
+}
+.import .tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ddf3e6;
+  color: #1c6a47;
+}
+.import .tag.dup {
+  background: #fff0c7;
+  color: #7a5408;
+}
+.import .tag.bad {
+  background: #fde3d8;
+  color: #8a3214;
+}
+.import .tag.wait {
+  background: #efe6ec;
+  color: #7a6676;
+}
+.import-foot button {
+  font:
+    600 11.5px system-ui,
+    sans-serif;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid #e3d6df;
+  background: white;
+  color: #422340;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .import-bar i {
+    transition: width 0.4s ease;
+  }
+  .import tr.just td {
+    animation: import-flash 0.6s ease;
+  }
+  @keyframes import-flash {
+    from {
+      background: #f4edf4;
+    }
+  }
 }
 .hero small {
   font-size: 11px;
@@ -215,8 +355,9 @@ textarea {
   color: #9e3010;
 }
 @media (max-width: 800px) {
-  .hero svg {
-    display: none;
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
   }
   .hero {
     padding: 20px;
